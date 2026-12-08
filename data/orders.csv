@@ -1,0 +1,9 @@
+order_id,date,customer,product,category,quantity,price
+1001,2026-12-01,John Smith,Laptop,Electronics,1,899.99
+1001,2026-12-01,John Smith,Mouse,Accessories,2,19.99
+1002,2026-12-01,Sarah Jones,Keyboard,Accessories,1,49.99
+1003,2026-12-02,David Brown,Monitor,Electronics,2,199.50
+1004,2026-12-02,Sarah Jones,Headphones,Electronics,1,79.99
+1005,2026-12-02,John Smith,Mouse,Accessories,3,19.99
+1006,2026-12-03,Emma Wilson,Laptop,Electronics,1,899.99
+1007,2026-12-03,David Brown,Keyboard,Accessories,2,49.99
