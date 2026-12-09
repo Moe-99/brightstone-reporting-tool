@@ -15,3 +15,6 @@ htmlcov/
 
 # Linting and formatting
 .ruff_cache/
+
+# Generated package metadata
+*.egg-info/
