@@ -1,0 +1,15 @@
+order_id,date,customer,product,category,quantity,price
+1001,2026-12-01,alice,laptop,electronics,1,500.00
+1001,2026-12-01,alice,mouse,accessories,2,25.00
+1002,2026-12-02,bob,monitor,electronics,2,100.00
+1002,2026-12-02,bob,keyboard,accessories,10,50.00
+1003,2026-12-03,charlie,headphones,electronics,2,75.00
+1003,2026-12-03,charlie,keyboard,accessories,1,50.00
+1004,2026-12-04,diana,desk,furniture,1,500.00
+1004,2026-12-04,diana,chair,furniture,1,200.00
+1005,2026-12-05,emma,laptop,electronics,1,300.00
+1006,2026-12-06,frank,monitor,electronics,1,100.00
+1006,2026-12-06,frank,mouse,accessories,2,25.00
+1007,2026-12-07,alice,chair,furniture,1,100.00
+1007,2026-12-07,alice,headphones,electronics,1,75.00
+1008,2026-12-08,emma,desk,furniture,1,625.00

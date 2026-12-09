@@ -1,8 +1,8 @@
 import csv
+from collections.abc import Sequence
 from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
-from collections.abc import Sequence
 
 from .models import OrderLine
 
