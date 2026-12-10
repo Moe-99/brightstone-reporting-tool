@@ -1,0 +1,3 @@
+order_id,date,customer,product,category,quantity,price
+1001,2026-12-01,john smith,laptop,electronics,2,899.99
+1002,2026-12-02,emma wilson,keyboard,accessories,1,79.99,EXTRA_FIELD
