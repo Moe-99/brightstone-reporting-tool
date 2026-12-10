@@ -5,6 +5,14 @@ from .models import SalesReport
 
 
 def format_markdown(report: SalesReport) -> str:
+    """Format a sales report as a readable Markdown document.
+
+    Args:
+        report: Sales report containing the calculated sales metrics.
+
+    Returns:
+        A string containing the formatted Markdown report.
+    """
     content = [
         "# Sales Report",
         "",
@@ -58,6 +66,17 @@ def format_markdown(report: SalesReport) -> str:
 
 
 def format_json(report: SalesReport) -> str:
+    """Format a sales report as a JSON string.
+
+    Monetary values are serialized as strings with two decimal places
+    to preserve their precision.
+
+    Args:
+        report: Sales report containing the calculated sales metrics.
+
+    Returns:
+        A string containing the formatted JSON report.
+    """
     report_dict: dict[str, Any] = {}
 
     report_dict["total_orders"] = report.total_orders

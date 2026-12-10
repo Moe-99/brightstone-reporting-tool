@@ -10,7 +10,7 @@ def calculate_total_orders(orders: list[OrderLine]) -> int:
         orders: List of validated order lines.
 
     Returns:
-       Number of unique orders.
+        Number of unique orders.
     """
     unique_orders = {order.order_id for order in orders}
     total_orders = len(unique_orders)
@@ -20,11 +20,14 @@ def calculate_total_orders(orders: list[OrderLine]) -> int:
 def calculate_total_revenue(orders: list[OrderLine]) -> Decimal:
     """Calculate total revenue across all order lines.
 
+    Revenue is calculated by multiplying quantity by unit price
+    for each order line.
+
     Args:
         orders: List of validated order lines.
 
     Returns:
-        Total revenue.
+        Total revenue across all order lines.
     """
     total = Decimal("0")
     for item in orders:
@@ -36,11 +39,14 @@ def calculate_total_revenue(orders: list[OrderLine]) -> Decimal:
 def top_five_revenue_by_products(orders: list[OrderLine]) -> list[tuple[str, Decimal]]:
     """Calculate the five products with the highest revenue.
 
+    Products are sorted by revenue in descending order, with
+    alphabetical order used to break ties.
+
     Args:
         orders: List of validated order lines.
 
     Returns:
-        Five products with the highest revenue.
+        Up to five products and their total revenue.
     """
     product_revenue: dict[str, Decimal] = {}
     for item in orders:
@@ -49,6 +55,7 @@ def top_five_revenue_by_products(orders: list[OrderLine]) -> list[tuple[str, Dec
             product_revenue[item.product] += revenue
         else:
             product_revenue[item.product] = revenue
+
     sorted_products = sorted(
         product_revenue.items(), key=lambda item: (-item[1], item[0])
     )
@@ -58,11 +65,14 @@ def top_five_revenue_by_products(orders: list[OrderLine]) -> list[tuple[str, Dec
 def calculate_top_customers(orders: list[OrderLine]) -> list[tuple[str, Decimal]]:
     """Calculate the five customers with the highest spending.
 
+    Customers are sorted by total spending in descending order,
+    with alphabetical order used to break ties.
+
     Args:
         orders: List of validated order lines.
 
     Returns:
-        Five customers with the highest total spending.
+        Up to five customers and their total spending.
     """
     customer_revenue: dict[str, Decimal] = {}
     for item in orders:
@@ -71,6 +81,7 @@ def calculate_top_customers(orders: list[OrderLine]) -> list[tuple[str, Decimal]
             customer_revenue[item.customer] += revenue
         else:
             customer_revenue[item.customer] = revenue
+
     sorted_customers = sorted(
         customer_revenue.items(), key=lambda item: (-item[1], item[0])
     )
@@ -80,11 +91,14 @@ def calculate_top_customers(orders: list[OrderLine]) -> list[tuple[str, Decimal]
 def revenue_by_category(orders: list[OrderLine]) -> list[tuple[str, Decimal]]:
     """Calculate revenue per category, sorted in descending order.
 
+    Categories are sorted by revenue in descending order, with
+    alphabetical order used to break ties.
+
     Args:
         orders: List of validated order lines.
 
     Returns:
-        Revenue for each category, sorted from highest to lowest.
+        All categories and their total revenue, sorted by revenue.
     """
     category_revenue: dict[str, Decimal] = {}
     for item in orders:
@@ -93,6 +107,7 @@ def revenue_by_category(orders: list[OrderLine]) -> list[tuple[str, Decimal]]:
             category_revenue[item.category] += revenue
         else:
             category_revenue[item.category] = revenue
+
     sorted_category = sorted(
         category_revenue.items(), key=lambda item: (-item[1], item[0])
     )
@@ -106,7 +121,8 @@ def generate_sales_report(orders: list[OrderLine]) -> SalesReport:
         orders: List of validated order lines.
 
     Returns:
-        A sales report object.
+        A SalesReport object containing order count, total revenue,
+        top products, top customers, and revenue by category.
     """
     total_orders = calculate_total_orders(orders)
     total_revenue = calculate_total_revenue(orders)
