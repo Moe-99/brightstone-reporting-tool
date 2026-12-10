@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from report.models import OrderLine
 from report.reader import read_orders
 from report.report import (
     calculate_top_customers,
@@ -12,7 +13,6 @@ from report.report import (
     revenue_by_category,
     top_five_revenue_by_products,
 )
-from report.models import OrderLine
 
 
 @pytest.fixture
